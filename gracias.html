@@ -13,7 +13,8 @@
     <script id="sr11-thankyou-config">
       /* Pega aquí los enlaces reales cuando estén listos para entrega directa en la página */
       window.SR11_THANKYOU_CONFIG = {
-        softwareDownloadUrl: '',
+        softwareDownloadUrl:
+          'https://drive.google.com/drive/folders/1ONcZeY-ceuNdqxgNQkp7EKnds2MkGElG?usp=sharing',
         trainingVideosUrl:
           'https://drive.google.com/drive/folders/12ftGnyozl8d-caZlPcc0m8bOC4LJpXrh?usp=sharing',
         whatsappUrl:
@@ -304,7 +305,8 @@
             <span class="step-num">2</span>
             <h2>Descarga el software</h2>
             <p>
-              Prepara tu equipo Windows compatible e inicia la descarga del instalador oficial de Soft Restaurant 11.
+              Descarga el instalador de Soft Restaurant 11 para tu PC, la app y el video para instalar el
+              Comandero Móvil en tu celular.
             </p>
           </div>
           <a id="btn-software" class="btn btn-disabled" href="#" target="_top" rel="noopener noreferrer">
@@ -359,7 +361,7 @@
 
         if (cfg.softwareDownloadUrl && swBtn) {
           swBtn.href = cfg.softwareDownloadUrl;
-          swBtn.textContent = 'Descargar Soft Restaurant 11';
+          swBtn.textContent = 'Descargar software y app';
           swBtn.className = 'btn btn-primary';
         }
         if (cfg.trainingVideosUrl && vidBtn) {
