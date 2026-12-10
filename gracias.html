@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b120e" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230c1811'/%3E%3Cg fill='%2378dfa2'%3E%3Cpath d='M8.4 21.6C11.5 10.1 23.6 3.5 36.2 5.9c-8.4 1.8-14.4 6.4-18.5 12.6l-9.3 3.1Z'/%3E%3Cpath d='M3.2 27.4C17 23.9 31.2 19.9 41 9.7c-.4 6.7-6 12.7-15.3 16.7-7.1 3-15.2 4.5-22.5 4.7v-3.7Z'/%3E%3Cpath d='M5.6 34.4c15.9-1.5 28.9-7.1 38.6-16-.6 8.3-5.5 15-13.3 19.5-9.1 2.2-18.5 1.2-25.3-3.5Z'/%3E%3Cpath d='M14.1 41.2c8.5 1.2 16.8-.2 24.3-4.2-5.7 7.3-16.4 9-24.3 4.2Z'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <title>¡Compra Confirmada! | Soft Restaurant 11</title>
+    <script id="sr11-thankyou-config">
+      /* Pega aquí los enlaces reales cuando estén listos para entrega directa en la página */
+      window.SR11_THANKYOU_CONFIG = {
+        softwareDownloadUrl: '',
+        trainingVideosUrl: '',
+        whatsappUrl:
+          'https://api.whatsapp.com/send/?phone=56972747838&text=Hola%2C%20acabo%20de%20comprar%20Soft%20Restaurant%2011%20y%20necesito%20ayuda%20con%20mi%20acceso%20e%20instalaci%C3%B3n.',
+      };
+    </script>
+    <style>
+      :root {
+        --bg: #0b120e;
+        --bg-elev: #101b15;
+        --bg-card: #132119;
+        --border: rgba(120, 223, 162, 0.18);
+        --border-strong: rgba(120, 223, 162, 0.38);
+        --accent: #78dfa2;
+        --accent-strong: #4cc980;
+        --text: #eef5f0;
+        --muted: #9eb5a6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at 50% 0%, rgba(120, 223, 162, 0.12), transparent 52%), var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.55;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px 20px 64px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: rgba(16, 27, 21, 0.85);
+        backdrop-filter: blur(10px);
+        margin-bottom: 36px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-badge {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        background: rgba(120, 223, 162, 0.12);
+        border: 1px solid var(--border-strong);
+        padding: 5px 12px;
+        border-radius: 999px;
+      }
+
+      .hero {
+        text-align: center;
+        padding: 36px 24px;
+        border-radius: 24px;
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(19, 33, 25, 0.96), rgba(13, 23, 17, 0.96));
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        margin-bottom: 28px;
+      }
+
+      .check-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: rgba(120, 223, 162, 0.14);
+        border: 1px solid var(--border-strong);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font-size: clamp(28px, 4.4vw, 42px);
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+      }
+
+      .hero p {
+        margin: 0 auto;
+        max-width: 650px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      @media (max-width: 820px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        background: rgba(120, 223, 162, 0.16);
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        color: #ffffff;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+        color: #07140c;
+      }
+
+      .btn-secondary {
+        background: rgba(120, 223, 162, 0.1);
+        border-color: var(--border-strong);
+        color: var(--accent);
+      }
+
+      .btn-disabled {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.1);
+        color: var(--muted);
+        cursor: default;
+      }
+
+      .btn-disabled:hover {
+        transform: none;
+      }
+
+      .support-box {
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 24px;
+        background: var(--bg-elev);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .support-box h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+        color: #ffffff;
+      }
+
+      .support-box p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+        max-width: 560px;
+      }
+
+      .support-cta {
+        width: auto;
+        min-width: 230px;
+      }
+
+      .footer-note {
+        margin-top: 28px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="11" fill="#0c1811" />
+            <g fill="#78dfa2">
+              <path d="M8.4 21.6C11.5 10.1 23.6 3.5 36.2 5.9c-8.4 1.8-14.4 6.4-18.5 12.6l-9.3 3.1Z" />
+              <path d="M3.2 27.4C17 23.9 31.2 19.9 41 9.7c-.4 6.7-6 12.7-15.3 16.7-7.1 3-15.2 4.5-22.5 4.7v-3.7Z" />
+              <path d="M5.6 34.4c15.9-1.5 28.9-7.1 38.6-16-.6 8.3-5.5 15-13.3 19.5-9.1 2.2-18.5 1.2-25.3-3.5Z" />
+              <path d="M14.1 41.2c8.5 1.2 16.8-.2 24.3-4.2-5.7 7.3-16.4 9-24.3 4.2Z" />
+            </g>
+          </svg>
+          <span>Soft Restaurant 11</span>
+        </div>
+        <span class="brand-badge">Compra confirmada · Garantía de 90 días</span>
+      </header>
+
+      <section class="hero">
+        <div class="check-pill">✓ Pago aprobado con éxito</div>
+        <h1>¡Bienvenido! Tu licencia y acceso están en camino</h1>
+        <p>
+          Gracias por confiar en <strong>Soft Restaurant 11</strong>. En los próximos minutos recibirás un correo con tu
+          comprobante y las instrucciones para comenzar tu instalación.
+        </p>
+      </section>
+
+      <section class="grid" aria-label="Pasos siguientes">
+        <article class="card">
+          <div>
+            <span class="step-num">1</span>
+            <h2>Revisa tu correo</h2>
+            <p>
+              Enviamos el comprobante y tus datos de acceso al correo que usaste en el pago. Si no lo ves, revisa
+              <strong>Spam</strong> o <strong>Promociones</strong>.
+            </p>
+          </div>
+          <span class="btn btn-disabled">Correo automático al finalizar el pago</span>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="step-num">2</span>
+            <h2>Descarga el software</h2>
+            <p>
+              Prepara tu equipo Windows compatible e inicia la descarga del instalador oficial de Soft Restaurant 11.
+            </p>
+          </div>
+          <a id="btn-software" class="btn btn-disabled" href="#" target="_top" rel="noopener noreferrer">
+            Enlace de descarga por activar
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="step-num">3</span>
+            <h2>Videos de capacitación</h2>
+            <p>
+              Sigue el paso a paso videograbado para instalar, configurar tu Comandero Móvil y dejar todo operando.
+            </p>
+          </div>
+          <a id="btn-videos" class="btn btn-disabled" href="#" target="_top" rel="noopener noreferrer">
+            Videos de capacitación por activar
+          </a>
+        </article>
+      </section>
+
+      <section class="support-box">
+        <div>
+          <h3>¿Necesitas ayuda con tu instalación o activación?</h3>
+          <p>
+            Escríbenos directo por WhatsApp con el correo de tu compra y te orientamos paso a paso. Tu compra cuenta con
+            <strong>Garantía de 90 días</strong>.
+          </p>
+        </div>
+        <a
+          id="btn-whatsapp"
+          class="btn btn-primary support-cta"
+          href="https://api.whatsapp.com/send/?phone=56972747838&text=Hola%2C%20acabo%20de%20comprar%20Soft%20Restaurant%2011%20y%20necesito%20ayuda%20con%20mi%20acceso%20e%20instalaci%C3%B3n."
+          target="_top"
+          rel="noopener noreferrer"
+        >
+          Hablar por WhatsApp
+        </a>
+      </section>
+
+      <p class="footer-note">
+        Soft Restaurant 11 · Control total para tu negocio gastronómico
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        var cfg = window.SR11_THANKYOU_CONFIG || {};
+        var swBtn = document.getElementById('btn-software');
+        var vidBtn = document.getElementById('btn-videos');
+        var waBtn = document.getElementById('btn-whatsapp');
+
+        if (cfg.softwareDownloadUrl && swBtn) {
+          swBtn.href = cfg.softwareDownloadUrl;
+          swBtn.textContent = 'Descargar Soft Restaurant 11';
+          swBtn.className = 'btn btn-primary';
+        }
+        if (cfg.trainingVideosUrl && vidBtn) {
+          vidBtn.href = cfg.trainingVideosUrl;
+          vidBtn.textContent = 'Ver videos de instalación';
+          vidBtn.className = 'btn btn-secondary';
+        }
+        if (cfg.whatsappUrl && waBtn) {
+          waBtn.href = cfg.whatsappUrl;
+        }
+      })();
+    </script>
+  </body>
+</html>
